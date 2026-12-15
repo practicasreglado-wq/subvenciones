@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { Search, Star, Sparkles, Clock } from "lucide-react";
+import { usePathname, useRouter } from "next/navigation";
+import { Search, Star, Sparkles, Clock, Building2, LogOut } from "lucide-react";
+import { apiFetch, refreshSession, useSession } from "@/hooks/useSession";
 
 interface NavbarProps {
   favoritesCount: number;
@@ -10,6 +11,14 @@ interface NavbarProps {
 
 export default function Navbar({ favoritesCount }: NavbarProps) {
   const pathname = usePathname();
+  const router = useRouter();
+  const { session } = useSession();
+
+  async function logout() {
+    await apiFetch("/api/auth/logout", { method: "POST" }).catch(() => {});
+    await refreshSession();
+    router.push("/");
+  }
 
   return (
     <nav className="sticky top-0 z-50 border-b border-slate-800/50 bg-slate-950/80 backdrop-blur-xl">
@@ -62,6 +71,31 @@ export default function Navbar({ favoritesCount }: NavbarProps) {
               </span>
             )}
           </Link>
+
+          <Link
+            href={session?.user ? "/empresa" : "/login"}
+            className={`flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium ${
+              pathname.startsWith("/empresa") || pathname === "/login" || pathname === "/registro"
+                ? "bg-slate-800 text-white"
+                : "text-slate-400 hover:bg-slate-800/50 hover:text-white"
+            }`}
+          >
+            <Building2 className="h-4 w-4" />
+            <span className="hidden sm:inline">
+              {session?.user ? "Mi empresa" : "Acceso empresas"}
+            </span>
+          </Link>
+
+          {session?.user && (
+            <button
+              onClick={logout}
+              className="rounded-lg p-2 text-slate-500 hover:bg-slate-800/50 hover:text-white"
+              aria-label="Cerrar sesión"
+              title={`Cerrar sesión (${session.user.email})`}
+            >
+              <LogOut className="h-4 w-4" />
+            </button>
+          )}
         </div>
       </div>
     </nav>

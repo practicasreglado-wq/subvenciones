@@ -157,6 +157,30 @@ DESPLIEGUE EN VPS (Hostinger)
 
 
 ----------------------------------------------------
+EMPRESAS: PERFIL Y SEGUIMIENTO
+----------------------------------------------------
+
+Las empresas crean una cuenta (/registro), rellenan su
+perfil (/empresa/perfil) y en /empresa ven:
+  - Convocatorias sugeridas: abiertas, de su ambito
+    (estatal, su comunidad, su diputacion o municipio) y
+    afines a sus intereses y palabras clave.
+  - Sus expedientes: estado (interesa, preparando,
+    presentada, concedida, denegada, justificada,
+    descartada), importes, fechas y notas.
+
+Cuentas, perfiles y expedientes se guardan en
+data/app.db (SQLite, se crea sola al arrancar). Es
+distinta de bdns.db y NO la regenera el scraper.
+  - Ruta alternativa: variable APP_DB_PATH.
+  - El servidor necesita disco persistente y escribible
+    (no vale un hosting serverless) y copia de seguridad
+    periodica de data/app.db.
+  - Las sugerencias dependen de los plazos: ejecutar
+    "npm run scrape:plazos" con regularidad.
+
+
+----------------------------------------------------
 FUENTE DE DATOS
 ----------------------------------------------------
 
