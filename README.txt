@@ -201,6 +201,13 @@ perfil), resaltando cada elemento.
     borra los datos de ejemplo.
   - Los pasos estan en src/components/tour/steps.ts;
     cada uno apunta a un elemento con data-tour="...".
+  - Cada paso sale en un globo con flecha hacia el
+    elemento, que late y lleva una baliza. Si el paso
+    tiene "consejo", sale como "Pruebalo".
+  - En la demo, con el tour cerrado, quedan pistas "?"
+    sobre los elementos explicados de esa pagina; al
+    pulsarlas se abre su explicacion. El banner de la
+    demo permite ocultarlas.
 
 
 ----------------------------------------------------

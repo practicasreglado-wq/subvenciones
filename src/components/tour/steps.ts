@@ -1,5 +1,7 @@
 // Pasos del tour guiado. Cada paso se muestra en `path` y resalta el primer
 // elemento con `data-tour="<target>"`; sin target, la tarjeta sale centrada.
+// En la demo, con el tour cerrado, los pasos con target dejan una pista «?»
+// sobre su elemento (solo en su `path`) que abre el mismo texto en un globo.
 
 export interface TourStep {
   path: string;
@@ -8,6 +10,8 @@ export interface TourStep {
   tab?: "expedientes" | "sugeridas";
   title: string;
   body: string;
+  /** Algo concreto que probar en ese punto; sale en el globo como «Pruébalo». */
+  consejo?: string;
 }
 
 export const TOUR_STEPS: TourStep[] = [
@@ -30,6 +34,7 @@ export const TOUR_STEPS: TourStep[] = [
     title: "Buscador",
     body:
       "Escribe palabras del título, del organismo o el número de la convocatoria (por ejemplo «digitalización» o «autoconsumo»). Los resultados se actualizan mientras escribes.",
+    consejo: "escribe «digitalización» y mira cómo cambia la lista.",
   },
   {
     path: "/",
@@ -37,6 +42,7 @@ export const TOUR_STEPS: TourStep[] = [
     title: "Filtros",
     body:
       "Abre «Filtros» para acotar por nivel (Estado, autonómica, local), comunidad, fechas, presupuesto, tipo de concesión, solo abiertas o solo fondos europeos y PERTE.",
+    consejo: "abre «Filtros» y pulsa «Solo abiertas» para quedarte con lo que aún se puede pedir.",
   },
   {
     path: "/",
@@ -51,6 +57,7 @@ export const TOUR_STEPS: TourStep[] = [
     title: "Guardar y seguir",
     body:
       "La estrella guarda la convocatoria en Favoritos, en este navegador. El marcador de debajo la añade a «Mis expedientes» de tu empresa para seguir su tramitación (pide tener cuenta de empresa).",
+    consejo: "pulsa la estrella de una convocatoria y luego entra en «Favoritos».",
   },
   {
     path: "/todas",
@@ -95,6 +102,7 @@ export const TOUR_STEPS: TourStep[] = [
     title: "Un expediente",
     body:
       "Cada expediente tiene un estado (Interesa, Preparando solicitud, Presentada, Concedida, Denegada, Justificada o Descartada) que cambias en el desplegable. Con la flecha despliegas importes solicitado y concedido, fechas de presentación y de justificación, y notas. Los botones de encima filtran por estado.",
+    consejo: "cambia el estado en el desplegable y pulsa la flecha para ver importes y fechas.",
   },
   {
     path: "/empresa",
@@ -103,6 +111,7 @@ export const TOUR_STEPS: TourStep[] = [
     title: "Sugeridas para tu empresa",
     body:
       "Convocatorias con plazo abierto que coinciden con tu ubicación, sector e intereses. Las etiquetas verdes explican por qué se sugiere cada una. Con «Seguir» pasa a tus expedientes.",
+    consejo: "pulsa «Seguir» en una sugerida y vuelve a «Mis expedientes»: ya estará ahí.",
   },
   {
     path: "/empresa/perfil",
@@ -110,6 +119,7 @@ export const TOUR_STEPS: TourStep[] = [
     title: "Perfil de la empresa",
     body:
       "Las sugerencias salen de este perfil: datos, tamaño, sector, ubicación y, sobre todo, los tipos de ayuda que te interesan y tus palabras clave. Cuanto más completo, mejores sugerencias.",
+    consejo: "marca o quita un tipo de ayuda; en la demo el cambio solo vive en este navegador.",
   },
   {
     path: "/empresa",
