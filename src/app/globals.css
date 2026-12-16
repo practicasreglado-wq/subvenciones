@@ -39,3 +39,46 @@ textarea,
 select {
   transition-property: border-color, box-shadow;
 }
+
+/* Tour guiado: globo emergente, flecha, marco que late y pistas «?» de la demo */
+@keyframes tour-pop {
+  from { opacity: 0; scale: 0.88; }
+  to { opacity: 1; scale: 1; }
+}
+@keyframes tour-latido {
+  0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.65); }
+  70% { box-shadow: 0 0 0 14px rgba(52, 211, 153, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+}
+@keyframes tour-onda {
+  from { transform: scale(1); opacity: 0.9; }
+  to { transform: scale(var(--tour-onda, 3)); opacity: 0; }
+}
+.tour-pop { animation: tour-pop 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.25); }
+.tour-latido { animation: tour-latido 1.8s ease-out infinite; }
+.tour-onda::before,
+.tour-onda::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 9999px;
+  border: 2px solid #34d399;
+  animation: tour-onda 1.8s ease-out infinite;
+  pointer-events: none;
+}
+.tour-onda::after { animation-delay: 0.9s; }
+.tour-flecha {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  margin-left: -8px;
+  transform: rotate(45deg);
+  background: #0f172a;
+  border: 1px solid #334155;
+  pointer-events: none;
+}
+.tour-flecha-arriba { top: -8px; clip-path: polygon(0 0, 100% 0, 0 100%); }
+.tour-flecha-abajo { bottom: -8px; clip-path: polygon(100% 0, 100% 100%, 0 100%); }
+@media (prefers-reduced-motion: reduce) {
+  .tour-pop, .tour-latido, .tour-onda::before, .tour-onda::after { animation: none; }
+}

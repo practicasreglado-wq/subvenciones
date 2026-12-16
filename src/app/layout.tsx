@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
+import TourProvider from "@/components/tour/Tour";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -27,7 +28,7 @@ export default function RootLayout({
   return (
     <html lang="es">
       <body className={`${inter.className} antialiased min-h-screen flex flex-col`}>
-        {children}
+        <TourProvider>{children}</TourProvider>
       </body>
     </html>
   );

@@ -85,7 +85,9 @@ export default function TodasPage() {
               <p className="mb-8 text-xs text-slate-600">
                 {todayES()}
               </p>
-              <SearchBar value={searchText} onChange={handleSearchChange} />
+              <div data-tour="buscador">
+                <SearchBar value={searchText} onChange={handleSearchChange} />
+              </div>
             </div>
           </div>
         </div>
@@ -102,7 +104,9 @@ export default function TodasPage() {
           )}
 
           <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <FilterPanel filters={filters} onChange={handleFilterChange} />
+            <div data-tour="filtros">
+              <FilterPanel filters={filters} onChange={handleFilterChange} />
+            </div>
             <p className="text-sm text-slate-500">
               {loading ? (
                 <span className="inline-block h-4 w-24 animate-pulse rounded bg-slate-800" />

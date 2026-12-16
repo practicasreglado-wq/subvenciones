@@ -157,6 +157,60 @@ DESPLIEGUE EN VPS (Hostinger)
 
 
 ----------------------------------------------------
+EMPRESAS: PERFIL Y SEGUIMIENTO
+----------------------------------------------------
+
+Las empresas crean una cuenta (/registro), rellenan su
+perfil (/empresa/perfil) y en /empresa ven:
+  - Convocatorias sugeridas: abiertas, de su ambito
+    (estatal, su comunidad, su diputacion o municipio) y
+    afines a sus intereses y palabras clave.
+  - Sus expedientes: estado (interesa, preparando,
+    presentada, concedida, denegada, justificada,
+    descartada), importes, fechas y notas.
+
+Cuentas, perfiles y expedientes se guardan en
+data/app.db (SQLite, se crea sola al arrancar). Es
+distinta de bdns.db y NO la regenera el scraper.
+  - Ruta alternativa: variable APP_DB_PATH.
+  - El servidor necesita disco persistente y escribible
+    (no vale un hosting serverless) y copia de seguridad
+    periodica de data/app.db.
+  - Las sugerencias dependen de los plazos: ejecutar
+    "npm run scrape:plazos" con regularidad.
+
+
+----------------------------------------------------
+TOUR GUIADO Y MODO DEMO
+----------------------------------------------------
+
+El boton "Ver tour" de la barra superior recorre en
+15 pasos todas las secciones (Ultimas, Todas,
+Favoritos, Mi empresa, expedientes, sugeridas y
+perfil), resaltando cada elemento.
+
+  - Usa una empresa y expedientes de ejemplo
+    ficticios (src/lib/demo.ts). Las llamadas de
+    cuenta, empresa y seguimiento se responden en el
+    navegador: no se crea ninguna cuenta ni se
+    escribe en data/app.db.
+  - Se puede saltar (boton, X o Esc) y retomar
+    despues en el mismo paso. Funciona en movil.
+  - Tambien se entra en la demo con ?demo=1 en la
+    URL (p. ej. /empresa?demo=1). "Salir de la demo"
+    borra los datos de ejemplo.
+  - Los pasos estan en src/components/tour/steps.ts;
+    cada uno apunta a un elemento con data-tour="...".
+  - Cada paso sale en un globo con flecha hacia el
+    elemento, que late y lleva una baliza. Si el paso
+    tiene "consejo", sale como "Pruebalo".
+  - En la demo, con el tour cerrado, quedan pistas "?"
+    sobre los elementos explicados de esa pagina; al
+    pulsarlas se abre su explicacion. El banner de la
+    demo permite ocultarlas.
+
+
+----------------------------------------------------
 FUENTE DE DATOS
 ----------------------------------------------------
 
