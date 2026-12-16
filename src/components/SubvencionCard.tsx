@@ -74,6 +74,7 @@ export default function SubvencionCard({
       href={url}
       target="_blank"
       rel="noopener noreferrer"
+      data-tour="tarjeta"
       className="group block rounded-xl border border-slate-800 bg-slate-900/50 p-5 hover:border-slate-700 hover:bg-slate-900"
     >
       <div className="flex items-start justify-between gap-3">
@@ -183,7 +184,7 @@ export default function SubvencionCard({
         </div>
 
         {/* ── Actions ── */}
-        <div className="flex shrink-0 flex-col items-center gap-1">
+        <div data-tour="acciones-tarjeta" className="flex shrink-0 flex-col items-center gap-1">
           <FavoriteStar active={isFavorite} onClick={onToggleFavorite} />
           <TrackButton convocatoriaId={subvencion.id} />
           <ExternalLink className="h-4 w-4 text-slate-700 group-hover:text-slate-500" />

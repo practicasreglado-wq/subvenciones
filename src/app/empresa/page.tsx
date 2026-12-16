@@ -19,6 +19,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import TrackButton from "@/components/TrackButton";
 import { useFavorites } from "@/hooks/useFavorites";
+import { TOUR_TAB_EVENT } from "@/components/tour/Tour";
 import { apiFetch, useSession } from "@/hooks/useSession";
 import { ESTADOS, Seguimiento, Sugerencia } from "@/lib/empresa";
 import { buildBDNSUrl, formatDateES, toTitleCase } from "@/lib/utils";
@@ -70,8 +71,10 @@ function ExpedienteCard({
   s,
   onChange,
   onDelete,
+  tourAnchor = false,
 }: {
   s: Seguimiento;
+  tourAnchor?: boolean;
   onChange: (s: Seguimiento) => void;
   onDelete: (id: number) => void;
 }) {
@@ -115,7 +118,7 @@ function ExpedienteCard({
   const c = s.convocatoria;
 
   return (
-    <div className="rounded-xl border border-slate-800 bg-slate-900/50">
+    <div data-tour={tourAnchor ? "expediente" : undefined} className="rounded-xl border border-slate-800 bg-slate-900/50">
       <div className="flex flex-col gap-3 p-5 sm:flex-row sm:items-start sm:justify-between">
         <div className="min-w-0 flex-1">
           <div className="mb-2 flex flex-wrap items-center gap-2">
@@ -247,6 +250,13 @@ export default function EmpresaPage() {
     cargarSugerencias();
   }, [loading, session, router, cargarSeguimientos, cargarSugerencias]);
 
+  // El tour guiado cambia de pestaña para enseñar cada una.
+  useEffect(() => {
+    const onTab = (e: Event) => setTab((e as CustomEvent<"expedientes" | "sugeridas">).detail);
+    window.addEventListener(TOUR_TAB_EVENT, onTab);
+    return () => window.removeEventListener(TOUR_TAB_EVENT, onTab);
+  }, []);
+
   // Sin expedientes todavía: empezar por las sugerencias
   useEffect(() => {
     if (seguimientos && seguimientos.length === 0) setTab("sugeridas");
@@ -291,7 +301,7 @@ export default function EmpresaPage() {
             </Link>
           </div>
 
-          <div className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <div data-tour="empresa-kpis" className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
             {[
               { label: "En seguimiento", value: seguimientos?.length ?? "…" },
               { label: "Activos", value: activos.length },
@@ -309,7 +319,7 @@ export default function EmpresaPage() {
             <p role="alert" className="mb-4 rounded-lg bg-red-500/10 px-4 py-3 text-sm text-red-300">{error}</p>
           )}
 
-          <div className="mb-6 flex gap-1 border-b border-slate-800">
+          <div data-tour="empresa-pestanas" className="mb-6 flex gap-1 overflow-x-auto border-b border-slate-800">
             {[
               { key: "expedientes" as const, label: "Mis expedientes", icon: Briefcase, n: seguimientos?.length },
               { key: "sugeridas" as const, label: "Sugeridas para mi empresa", icon: Sparkles, n: sugerencias?.length },
@@ -364,9 +374,10 @@ export default function EmpresaPage() {
                   })}
                 </div>
                 <div className="space-y-3">
-                  {visibles.map((s) => (
+                  {visibles.map((s, i) => (
                     <ExpedienteCard
                       key={s.id}
+                      tourAnchor={i === 0}
                       s={s}
                       onChange={(nuevo) => setSeguimientos((prev) => prev!.map((x) => (x.id === nuevo.id ? nuevo : x)))}
                       onDelete={(id) => {
@@ -397,8 +408,8 @@ export default function EmpresaPage() {
               <p className="text-sm text-slate-500">
                 Convocatorias con plazo abierto que coinciden con tu ubicación e intereses. Revisa siempre las bases antes de solicitar.
               </p>
-              {sugerencias.map((s) => (
-                <div key={s.id} className="flex flex-col gap-3 rounded-xl border border-slate-800 bg-slate-900/50 p-5 sm:flex-row sm:items-start sm:justify-between">
+              {sugerencias.map((s, i) => (
+                <div key={s.id} data-tour={i === 0 ? "sugeridas" : undefined} className="flex flex-col gap-3 rounded-xl border border-slate-800 bg-slate-900/50 p-5 sm:flex-row sm:items-start sm:justify-between">
                   <div className="min-w-0 flex-1">
                     <div className="mb-2 flex flex-wrap gap-1.5">
                       {s.motivos.map((m) => (

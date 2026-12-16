@@ -8,6 +8,7 @@ import Footer from "@/components/Footer";
 import SubvencionList from "@/components/SubvencionList";
 import { useFavorites } from "@/hooks/useFavorites";
 import { Subvencion } from "@/lib/types";
+import { demoSubvencion } from "@/lib/demo";
 
 export default function FavoritosPage() {
   const { favorites, isFavorite, toggleFavorite, loaded } = useFavorites();
@@ -24,6 +25,8 @@ export default function FavoritosPage() {
 
     Promise.all(
       favorites.map((id) =>
+        // Las convocatorias de ejemplo de la demo no existen en la BDNS.
+        demoSubvencion(id) ??
         fetch(`/api/subvenciones/${id}`)
           .then((r) => (r.ok ? r.json() : null))
           .catch(() => null)
@@ -59,6 +62,7 @@ export default function FavoritosPage() {
             </div>
           </div>
 
+          <div data-tour="favoritos-lista">
           {!loaded || fetching ? (
             <SubvencionList
               subvenciones={[]}
@@ -89,6 +93,7 @@ export default function FavoritosPage() {
               onToggleFavorite={toggleFavorite}
             />
           )}
+          </div>
         </div>
       </main>
 

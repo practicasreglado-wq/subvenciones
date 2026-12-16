@@ -1,28 +1,44 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
+import { DEMO_EVENT, DEMO_FAVORITOS, isDemo } from "@/lib/demo";
 
 const STORAGE_KEY = "reglado_favorites";
+const DEMO_STORAGE_KEY = "reglado_favorites_demo";
+
+/** En la demo los favoritos van aparte (sessionStorage) para no tocar los reales. */
+function storage(): { store: Storage; key: string } {
+  return isDemo()
+    ? { store: sessionStorage, key: DEMO_STORAGE_KEY }
+    : { store: localStorage, key: STORAGE_KEY };
+}
 
 export function useFavorites() {
   const [favorites, setFavorites] = useState<number[]>([]);
   const [loaded, setLoaded] = useState(false);
+  const [demo, setDemo] = useState(false);
 
   useEffect(() => {
-    try {
-      const stored = localStorage.getItem(STORAGE_KEY);
-      if (stored) {
-        setFavorites(JSON.parse(stored));
-      }
-    } catch {}
-    setLoaded(true);
+    const cargar = () => {
+      setDemo(isDemo());
+      try {
+        const { store, key } = storage();
+        const stored = store.getItem(key);
+        setFavorites(stored ? JSON.parse(stored) : isDemo() ? DEMO_FAVORITOS : []);
+      } catch {}
+      setLoaded(true);
+    };
+    cargar();
+    window.addEventListener(DEMO_EVENT, cargar);
+    return () => window.removeEventListener(DEMO_EVENT, cargar);
   }, []);
 
   useEffect(() => {
-    if (loaded) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(favorites));
+    if (loaded && demo === isDemo()) {
+      const { store, key } = storage();
+      store.setItem(key, JSON.stringify(favorites));
     }
-  }, [favorites, loaded]);
+  }, [favorites, loaded, demo]);
 
   const isFavorite = useCallback(
     (id: number) => favorites.includes(id),

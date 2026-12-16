@@ -181,6 +181,29 @@ distinta de bdns.db y NO la regenera el scraper.
 
 
 ----------------------------------------------------
+TOUR GUIADO Y MODO DEMO
+----------------------------------------------------
+
+El boton "Ver tour" de la barra superior recorre en
+15 pasos todas las secciones (Ultimas, Todas,
+Favoritos, Mi empresa, expedientes, sugeridas y
+perfil), resaltando cada elemento.
+
+  - Usa una empresa y expedientes de ejemplo
+    ficticios (src/lib/demo.ts). Las llamadas de
+    cuenta, empresa y seguimiento se responden en el
+    navegador: no se crea ninguna cuenta ni se
+    escribe en data/app.db.
+  - Se puede saltar (boton, X o Esc) y retomar
+    despues en el mismo paso. Funciona en movil.
+  - Tambien se entra en la demo con ?demo=1 en la
+    URL (p. ej. /empresa?demo=1). "Salir de la demo"
+    borra los datos de ejemplo.
+  - Los pasos estan en src/components/tour/steps.ts;
+    cada uno apunta a un elemento con data-tour="...".
+
+
+----------------------------------------------------
 FUENTE DE DATOS
 ----------------------------------------------------
 

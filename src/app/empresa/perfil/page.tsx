@@ -236,7 +236,7 @@ export default function PerfilEmpresaPage() {
                 </Campo>
               </Seccion>
 
-              <section className="rounded-xl border border-slate-800 bg-slate-900/50 p-6">
+              <section data-tour="perfil-intereses" className="rounded-xl border border-slate-800 bg-slate-900/50 p-6">
                 <h2 className="mb-1 text-base font-semibold text-white">¿Qué tipo de ayudas te interesan?</h2>
                 <p className="mb-4 text-sm text-slate-400">Marca todas las que apliquen.</p>
                 <div className="grid gap-2 sm:grid-cols-2">
