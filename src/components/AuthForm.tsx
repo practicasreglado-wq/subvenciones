@@ -84,8 +84,15 @@ export default function AuthForm({ modo }: AuthFormProps) {
                 onChange={(e) => setPassword(e.target.value)}
                 className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-white outline-none focus:border-emerald-500"
               />
-              {esRegistro && (
+              {esRegistro ? (
                 <span className="mt-1 block text-xs text-slate-500">Mínimo 8 caracteres</span>
+              ) : (
+                <Link
+                  href="/recuperar"
+                  className="mt-1 inline-block text-xs text-slate-400 hover:text-emerald-300"
+                >
+                  ¿Has olvidado tu contraseña?
+                </Link>
               )}
             </label>
 

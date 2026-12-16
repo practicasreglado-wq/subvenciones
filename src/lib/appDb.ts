@@ -29,6 +29,14 @@ CREATE TABLE IF NOT EXISTS sesiones (
 );
 CREATE INDEX IF NOT EXISTS idx_sesiones_usuario ON sesiones(usuario_id);
 
+CREATE TABLE IF NOT EXISTS recuperaciones (
+  token_hash  TEXT    PRIMARY KEY,
+  usuario_id  INTEGER NOT NULL REFERENCES usuarios(id) ON DELETE CASCADE,
+  expires_at  TEXT    NOT NULL,
+  created_at  TEXT    NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX IF NOT EXISTS idx_recuperaciones_usuario ON recuperaciones(usuario_id);
+
 CREATE TABLE IF NOT EXISTS empresas (
   id                  INTEGER PRIMARY KEY,
   usuario_id          INTEGER NOT NULL UNIQUE REFERENCES usuarios(id) ON DELETE CASCADE,

@@ -179,6 +179,15 @@ distinta de bdns.db y NO la regenera el scraper.
   - Las sugerencias dependen de los plazos: ejecutar
     "npm run scrape:plazos" con regularidad.
 
+Recuperacion de contrasena (/recuperar): envia por email
+un enlace de un solo uso que caduca en 1 hora. Al usarlo
+se cierran todas las sesiones de la cuenta. Variables de
+entorno necesarias en produccion (ver .env.example):
+  APP_URL    URL publica de la app (para los enlaces)
+  SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, MAIL_FROM
+Sin SMTP_HOST, en desarrollo el email se muestra en la
+consola del servidor; en produccion no se envia.
+
 
 ----------------------------------------------------
 FUENTE DE DATOS
