@@ -14,6 +14,7 @@ import {
   truncateText,
 } from "@/lib/utils";
 import FavoriteStar from "./FavoriteStar";
+import TrackButton from "./TrackButton";
 
 interface SubvencionCardProps {
   subvencion: Subvencion;
@@ -184,6 +185,7 @@ export default function SubvencionCard({
         {/* ── Actions ── */}
         <div className="flex shrink-0 flex-col items-center gap-1">
           <FavoriteStar active={isFavorite} onClick={onToggleFavorite} />
+          <TrackButton convocatoriaId={subvencion.id} />
           <ExternalLink className="h-4 w-4 text-slate-700 group-hover:text-slate-500" />
         </div>
       </div>
